@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Error</title>
+    <style>
+        body { 
+            font-family: Arial; 
+            padding: 40px; 
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .box {
+            padding: 20px;
+            background: #f5c6cb;
+            border-radius: 8px;
+            border: 1px solid #f1aeb5;
+            width: 350px;
+        }
+        a { color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>User Not Found</h2>
+        <p>The username <b>{{.Username}}</b> does not exist on GitHub.</p>
+        <a href="/">Go back</a>
+    </div>
+</body>
+</html>

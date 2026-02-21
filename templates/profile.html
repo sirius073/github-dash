@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{.User.Login}} - Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <form method="GET" action="/">
+            <input 
+                type="text" 
+                name="user" 
+                placeholder="Enter GitHub username"
+                style="padding:8px; width:200px;"
+            >
+            <button type="submit" style="padding:8px;">Search</button>
+        </form>
+        <hr>
+        <h1>{{.User.Login}}</h1>
+        <img src="{{.User.AvatarURL}}" width="120">
+
+        <p>{{.User.Bio}}</p>
+
+        <h3>Followers: {{.User.Followers}} | Following: {{.User.Following}}</h3>
+
+        <h2>Languages</h2>
+        <ul>
+            {{range .Languages}}
+                <li>{{.}}</li>
+            {{end}}
+        </ul>
+
+        <h2>Repositories</h2>
+        <ul>
+            {{range .Repos}}
+                <li>
+                    <a href="{{.HTMLURL}}">{{.Name}}</a>
+                    ({{.Language}})
+                </li>
+            {{end}}
+        </ul>
+    </div>
+</body>
+</html>
